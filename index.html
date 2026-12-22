@@ -1,951 +1,664 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>M.G.Senul Hansana Photography & Graphic Design</title>
-    <!-- Font Awesome Icons for Instagram, Facebook, WhatsApp -->
+    <meta name="description" content="Pixora Productions - Photography, graphic design, and visual storytelling by M.G.Senul Hansana in Weligama, Sri Lanka.">
+    <title>WWW.Pixora.lk | Pixora Productions</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="logo 2.png" fetchpriority="high">
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        @font-face {
+            font-family: 'Metanoia';
+            src: url('Metanoia.woff2') format('woff2'),
+                 url('Metanoia.ttf') format('truetype'),
+                 url('Metanoia.otf') format('opentype');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
         }
 
         :root {
-            --bg-color: #0b0b0b;
-            --card-bg: #141414;
-            --accent-gold: #e5a93b;
-            --text-main: #ffffff;
-            --text-muted: #a1a1a1;
-            --pill-bg: #1c1c1e;
-            --border-color: rgba(255, 255, 255, 0.1);
-            --input-bg: #000000;
+            --bg: #0b0b0b;
+            --surface: #141414;
+            --surface-elevated: rgba(20, 20, 25, 0.78);
+            --text-main: #f5f5f7;
+            --text-muted: #9ca3af;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --accent: #e5a93b;
+            --accent-light: #f3c869;
+            --accent-glow: rgba(229, 169, 59, 0.22);
+            --pill-bg: rgba(255, 255, 255, 0.05);
+            --input-bg: rgba(0, 0, 0, 0.45);
+            --btn-secondary-bg: rgba(255, 255, 255, 0.1);
+            --btn-secondary-border: rgba(255, 255, 255, 0.22);
+            --btn-secondary-text: #ffffff;
+            --video-overlay: rgba(11, 11, 11, 0.68);
         }
 
-        [data-theme="light"] {
-            --bg-color: #f8f9fa;
-            --card-bg: #ffffff;
-            --accent-gold: #d48806;
-            --text-main: #1a1a1a;
-            --text-muted: #666666;
-            --pill-bg: #e9ecef;
-            --border-color: rgba(0, 0, 0, 0.1);
-            --input-bg: #ffffff;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
         body {
-            background-color: var(--bg-color);
+            background-color: var(--bg);
             color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             line-height: 1.6;
-            overflow-x: hidden;
+            overflow-x: clip;
+            min-height: 100dvh;
         }
 
-        /* Fullscreen Preloader Styling */
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 40;
+            pointer-events: none;
+            transition: opacity 0.45s ease;
+            mix-blend-mode: screen;
+        }
+        #snowCanvas.snow-off { opacity: 0; }
+
+        .page-video-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .page-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .page-video-overlay { position: absolute; inset: 0; background: var(--video-overlay); }
+
+        .page-content { position: relative; z-index: 1; }
+        h1, h2, h3, h4, .brand-text { font-family: 'Metanoia', 'Cinzel', 'Playfair Display', serif; }
+
+        .glass {
+            background: var(--surface-elevated);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .surface-card {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            min-width: 0;
+        }
+        .surface-card:hover {
+            border-color: rgba(229, 169, 59, 0.45);
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Preloader */
         #preloader {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background-color: #0b0b0b;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, #16130d 0%, #08080a 65%);
             display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: center;
-            align-items: center;
             z-index: 9999;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            animation: preloaderAutoHide 0.6s ease 3s forwards;
         }
+        #preloader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+        .preloader-logo-loader { position: relative; width: clamp(200px, 38vw, 320px); aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+        .preloader-glow-aura { position: absolute; width: 82%; height: 82%; border-radius: 50%; background: radial-gradient(circle, rgba(229, 169, 59, 0.36) 0%, rgba(229, 169, 59, 0.12) 45%, transparent 72%); filter: blur(22px); }
+        .preloader-logo-glow { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: contain; }
+        @keyframes preloaderAutoHide { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 
-        #preloader.fade-out {
-            opacity: 0;
-            visibility: hidden;
-        }
+        /* Notice Popup */
+        .notice-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.16); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 9990; padding: 20px; }
+        .notice-overlay.show { display: flex; }
+        .notice-box { position: relative; max-width: 460px; width: 100%; border-radius: 18px; overflow: hidden; }
+        .notice-progress-wrap { height: 4px; width: 100%; background: rgba(255, 255, 255, 0.14); border-radius: 999px; margin-top: 8px; overflow: hidden; }
+        .notice-progress-bar { height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); transform-origin: left center; }
+        .notice-progress-bar.running { transition: transform 6.5s linear; transform: scaleX(0); }
+        .notice-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; background: rgba(0, 0, 0, 0.85); border: 1px solid var(--accent); color: #fff; font-size: 1.4rem; cursor: pointer; z-index: 2; }
+        .notice-image { width: 100%; max-height: 80vh; object-fit: contain; display: block; }
 
-        .preloader-logo {
-            width: 120px;
-            height: auto;
-            animation: pulseGlow 2s infinite ease-in-out;
-        }
+        /* Header */
+        header { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); width: min(94%, 1040px); z-index: 50; }
+        .header-inner { border-radius: 999px; padding: 6px 18px; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .brand-link { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+        .header-logo-frame { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .header-logo { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .desktop-nav { display: none; align-items: center; gap: 22px; font-size: 0.9rem; font-weight: 500; }
+        .desktop-nav a { color: var(--text-muted); text-decoration: none; }
+        .desktop-nav a:hover { color: var(--accent); }
+        @media (min-width: 768px) { .desktop-nav { display: flex; } }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .icon-btn { background: var(--pill-bg); border: 1px solid var(--border-subtle); color: var(--text-main); border-radius: 999px; padding: 7px 13px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-        .preloader-spinner {
-            width: 45px;
-            height: 45px;
-            margin-top: 20px;
-            border: 3px solid rgba(229, 169, 59, 0.15);
-            border-top: 3px solid var(--accent-gold);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes pulseGlow {
-            0% {
-                transform: scale(0.9);
-                opacity: 0.5;
-                filter: drop-shadow(0 0 0px rgba(229, 169, 59, 0));
-            }
-            50% {
-                transform: scale(1.05);
-                opacity: 1;
-                filter: drop-shadow(0 0 25px rgba(229, 169, 59, 0.7));
-            }
-            100% {
-                transform: scale(0.9);
-                opacity: 0.5;
-                filter: drop-shadow(0 0 0px rgba(229, 169, 59, 0));
-            }
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        header {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 1100px;
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(12px);
-            border-radius: 40px;
-            padding: 12px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-        }
-
-        .logo img {
-            height: 50px;
-            width: auto;
-            object-fit: contain;
-            display: block;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .theme-toggle-btn {
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #ffffff;
-            padding: 8px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 600;
-        }
-
-        .menu-btn {
-            background: none;
-            border: none;
-            color: #ffffff;
-            font-size: 24px;
-            cursor: pointer;
-        }
-
-        .side-drawer {
-            position: fixed;
-            top: 0;
-            left: -100%;
-            width: 75%;
-            max-width: 300px;
-            height: 100%;
-            background: var(--card-bg);
-            z-index: 1001;
-            padding: 40px 20px;
-            transition: left 0.3s ease;
-            box-shadow: 5px 0 15px rgba(0,0,0,0.2);
-        }
-
+        /* Drawer */
+        .drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 60; display: none; }
+        .drawer-overlay.active { display: block; }
+        .side-drawer { position: fixed; top: 0; left: -100%; width: 80%; max-width: 300px; height: 100%; background: var(--surface); border-right: 1px solid var(--border-subtle); z-index: 70; padding: 28px 22px; display: flex; flex-direction: column; justify-content: space-between; transition: left 0.3s ease; }
         .side-drawer.active { left: 0; }
-        .side-drawer-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .close-btn {
-            background: none;
-            border: none;
-            color: var(--text-main);
-            font-size: 24px;
-            cursor: pointer;
-        }
-        .side-drawer ul { list-style: none; margin-top: 30px; }
-        .side-drawer li { margin-bottom: 20px; }
-        .side-drawer a { color: var(--text-main); text-decoration: none; font-size: 1.1rem; }
-        .side-drawer a.active { color: var(--accent-gold); }
+        .drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--border-subtle); }
+        .drawer-links { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+        .drawer-links a { color: var(--text-main); text-decoration: none; font-size: 1rem; font-weight: 500; }
 
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.6);
-            z-index: 1000;
-            display: none;
-        }
-        .overlay.active { display: block; }
-
+        /* Hero: seamless page connect + brush bottom edge (no black gradient) */
         .hero {
             position: relative;
-            min-height: 85vh;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            min-height: clamp(240px, 52vw, 680px);
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
+            justify-content: flex-end;
             text-align: center;
-            padding: 120px 20px 40px;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, var(--bg-color) 100%), url('360_F_715466186_xpLznUuqiA5ASGG9DcxaxPcdkN6RfTl3.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            color: #ffffff;
+            padding: clamp(56px, 8vw, 104px) 20px clamp(20px, 3vw, 36px);
+            overflow: visible;
         }
-
-        .hero h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: 10px; }
-        .hero p.tagline {
-            font-family: 'Georgia', serif;
-            font-style: italic;
-            color: #dddddd;
-            max-width: 600px;
-            margin-bottom: 30px;
-        }
-
-        .featured-card {
-            background: rgba(20, 20, 20, 0.85);
-            backdrop-filter: blur(8px);
-            border-radius: 20px;
-            padding: 16px;
-            width: 100%;
-            max-width: 400px;
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            text-align: left;
-        }
-
-        .featured-card img {
-            width: 90px;
-            height: 90px;
-            border-radius: 12px;
-            object-fit: cover;
-        }
-
-        .featured-info h4 { font-size: 1.1rem; color: #ffffff; }
-        .featured-info p { font-size: 0.85rem; color: #aaaaaa; }
-
-        section {
-            padding: 60px 20px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .pill-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--pill-bg);
-            padding: 6px 16px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            font-size: 0.85rem;
-            margin-bottom: 20px;
-        }
-
-        .pill-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--accent-gold);
-            border-radius: 50%;
-        }
-
-        .content-card {
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 30px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-        }
-
-        .content-card h2 { font-size: 1.8rem; margin-bottom: 15px; }
-        .content-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
-
-        .btn-link {
-            color: var(--accent-gold);
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        /* Filter Controls */
-        .filter-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            background: var(--pill-bg);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            padding: 8px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--accent-gold);
-            color: #ffffff;
-            border-color: var(--accent-gold);
-        }
-
-        .works-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 25px;
-        }
-
-        @media (min-width: 650px) {
-            .works-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        .gallery-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-        }
-
-        .gallery-card.hide {
-            display: none;
-        }
-
-        .gallery-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-gold);
-        }
-
-        .card-image-wrapper {
-            position: relative;
-            width: 100%;
-            height: 240px;
-            overflow: hidden;
-        }
-
-        .card-image-wrapper img {
+        .hero-cover-picture { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        .hero-bg-media {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.4s ease;
+            object-position: center top;
+            z-index: 1;
+            pointer-events: none;
+            -webkit-mask-image:
+                url(#heroBrushMask),
+                linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,0.65) 78%, transparent 100%);
+            -webkit-mask-composite: source-in;
+            mask-image:
+                url(#heroBrushMask),
+                linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,0.65) 78%, transparent 100%);
+            mask-composite: intersect;
+            mask-size: 100% 100%;
+            -webkit-mask-size: 100% 100%;
         }
+        .hero-bg-scrim, .hero::after { display: none !important; content: none !important; }
+        .hero-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, var(--accent-glow), transparent 60%); z-index: 2; pointer-events: none; }
+        .hero-content { position: relative; z-index: 3; width: 100%; max-width: 1200px; display: flex; flex-direction: column; align-items: center; }
+        .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
-        .gallery-card:hover .card-image-wrapper img { transform: scale(1.05); }
+        .btn-primary { background: var(--accent); color: #0b0b0b; padding: 12px 26px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; text-decoration: none; border: none; cursor: pointer; }
+        .btn-primary:hover { background: var(--accent-light); }
+        .btn-secondary { background: var(--btn-secondary-bg); color: var(--btn-secondary-text); border: 1px solid var(--btn-secondary-border); padding: 12px 26px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; text-decoration: none; backdrop-filter: blur(8px); }
 
-        .category-badge {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(8px);
-            color: #ffffff;
-            font-size: 0.75rem;
-            padding: 4px 12px;
-            border-radius: 12px;
-        }
-
-        .gallery-details {
-            padding: 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-        }
-
-        .gallery-details h3 { font-size: 1.1rem; color: var(--text-main); margin-bottom: 4px; }
-        .work-meta { font-size: 0.8rem; color: var(--text-muted); }
-        .gallery-details span { color: var(--accent-gold); font-size: 0.85rem; font-weight: bold; }
-
-        .packages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-        }
-
-        .package-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 25px;
-            border: 1px solid var(--border-color);
-            text-align: center;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-        }
-
-        .package-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-gold);
-        }
-
-        .package-card h3 { font-size: 1.3rem; color: var(--text-main); margin-bottom: 10px; }
-        .package-price { font-size: 1.6rem; color: var(--accent-gold); font-weight: bold; margin-bottom: 15px; }
-
-        .package-features {
-            list-style: none;
-            margin-bottom: 20px;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            text-align: left;
-        }
-
-        .package-features li { margin-bottom: 8px; }
-
-        .btn-select {
-            background: var(--accent-gold);
-            color: #ffffff;
-            padding: 10px 20px;
-            border-radius: 25px;
-            border: none;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        .booking-section {
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 30px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-        }
-
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 0.9rem; }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            background: var(--input-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            color: var(--text-main);
-            font-size: 0.95rem;
-        }
-
-        .btn-submit {
-            background: var(--accent-gold);
-            color: #ffffff;
-            border: none;
-            padding: 14px;
-            width: 100%;
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 1rem;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
-        .success-message {
-            display: none;
-            background: #1b4332;
-            color: #2ec4b6;
-            border: 1px solid #2ec4b6;
-            padding: 15px;
-            border-radius: 12px;
-            text-align: center;
-            margin-top: 15px;
-            font-weight: bold;
-        }
-
-        footer {
-            padding: 40px 20px;
-            max-width: 800px;
+        .section {
+            max-width: min(1060px, 92vw);
             margin: 0 auto;
-            border-top: 1px solid var(--border-color);
+            padding: clamp(20px, 3.5vw, 44px) clamp(14px, 2.5vw, 24px);
         }
+        .section-head { text-align: center; max-width: 620px; margin: 0 auto 24px; }
+        .section-head h2 { font-size: clamp(1.45rem, 2.6vw, 2.35rem); font-weight: 700; margin-bottom: 10px; }
+        .section-head p { color: var(--text-muted); font-size: clamp(0.88rem, 1.15vw, 0.98rem); }
+        .pill-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--pill-bg); border: 1px solid var(--border-subtle); padding: 6px 16px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 16px; }
+        .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
-        .quick-links { list-style: none; margin: 20px 0; }
-        .quick-links li { margin-bottom: 12px; }
-        .quick-links a { color: var(--text-main); text-decoration: none; }
+        .about-card { border-radius: 28px; padding: clamp(22px, 4vw, 44px); display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+        @media (min-width: 768px) { .about-card { flex-direction: row; text-align: left; gap: 40px; } }
+        .artist-avatar-wrap { flex-shrink: 0; width: clamp(132px, 16vw, 176px); aspect-ratio: 1 / 1; border-radius: 50%; padding: 5px; background: linear-gradient(135deg, var(--accent), var(--accent-light)); box-shadow: 0 18px 42px var(--accent-glow); cursor: pointer; }
+        .artist-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; display: block; }
+        .about-details h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); margin-bottom: 12px; }
+        .about-details p { color: var(--text-muted); font-size: clamp(0.9rem, 1.1vw, 1rem); margin-bottom: 20px; max-width: 640px; }
 
-        .badge {
-            background: var(--accent-gold);
-            color: #ffffff;
-            font-size: 0.7rem;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-weight: bold;
-            margin-left: 8px;
-        }
+        .filter-bar, .pkg-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+        .filter-btn, .pkg-tab-btn { background: var(--pill-bg); border: 1px solid var(--border-subtle); color: var(--text-main); padding: 9px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .filter-btn.active, .filter-btn:hover, .pkg-tab-btn.active, .pkg-tab-btn:hover { background: var(--accent); border-color: var(--accent); color: #0b0b0b; }
 
-        .social-icons { 
-            display: flex; 
-            gap: 15px; 
-            margin-top: 30px; 
-        }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+        .portfolio-card { border-radius: 22px; overflow: hidden; }
+        .portfolio-card.hide { display: none; }
+        .card-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+        .card-media img { width: 100%; height: 100%; object-fit: cover; }
+        .card-badge { position: absolute; top: 14px; left: 14px; padding: 4px 12px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; color: #fff; background: rgba(0, 0, 0, 0.7); }
+        .card-body { padding: 18px 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        .card-body h3 { font-size: 1rem; font-weight: 600; }
+        .card-body p { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+        .card-year { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
 
-        .social-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: var(--pill-bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 1.2rem;
-            border: 1px solid var(--border-color);
-            transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-        }
+        .pkg-category-block { margin-bottom: 24px; padding: clamp(14px, 2.5vw, 22px); border-radius: 26px; background: linear-gradient(180deg, rgba(229, 169, 59, 0.08) 0%, rgba(20, 20, 25, 0.72) 100%); border: 1px solid rgba(229, 169, 59, 0.34); }
+        .pkg-category-block.hidden-cat { display: none; }
+        .pkg-category-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; padding: 14px 18px; border-radius: 18px; background: linear-gradient(90deg, rgba(229, 169, 59, 0.2), rgba(229, 169, 59, 0.04)); border-left: 4px solid var(--accent-light); }
+        .pkg-category-header h3 { font-size: clamp(1.15rem, 2.2vw, 1.65rem); color: #fff3d1; display: inline-flex; align-items: center; gap: 12px; }
+        .pkg-category-header h3 i { width: 36px; height: 36px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #0b0b0b; }
+        .pkg-category-header span { font-size: 0.84rem; color: var(--accent-light); background: rgba(11, 11, 11, 0.55); padding: 5px 12px; border-radius: 999px; }
 
-        .social-icon:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent-gold);
-            color: var(--accent-gold);
-        }
+        .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+        .package-card { border-radius: 24px; padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; justify-content: space-between; }
+        .package-card.featured { border-color: var(--accent); box-shadow: 0 0 30px var(--accent-glow); }
+        .package-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+        .pkg-price { font-size: 1.05rem; font-weight: 700; color: var(--accent-light); margin-bottom: 12px; }
+        .pkg-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+        .package-features { list-style: none; color: var(--text-muted); font-size: 0.88rem; margin-bottom: 22px; display: flex; flex-direction: column; gap: 10px; }
+        .package-features i { color: var(--accent); margin-right: 8px; }
 
-        /* Scroll Reveal Animation Styles */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-            will-change: opacity, transform;
-        }
+        .booking-card { max-width: 720px; margin: 0 auto; border-radius: 28px; padding: clamp(18px, 3.5vw, 34px); }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 0.82rem; color: var(--text-muted); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--input-bg); color: var(--text-main); font-family: inherit; }
+        .selected-pkg-banner { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 14px; background: rgba(229, 169, 59, 0.12); border: 1px solid rgba(229, 169, 59, 0.4); margin-bottom: 18px; flex-wrap: wrap; }
+        .selected-pkg-banner.show { display: flex; }
+        .success-message { display: none; margin-top: 18px; padding: 14px; border-radius: 14px; background: rgba(16, 185, 129, 0.14); color: #34d399; text-align: center; }
+        .success-message.show { display: block; }
 
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        footer { position: relative; z-index: 5; background: var(--bg); border-top: 1px solid var(--border-subtle); padding: 32px 20px 16px; }
+        .footer-inner { max-width: min(1060px, 92vw); margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; }
+        .footer-bottom { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border-subtle); text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+
+        .artist-socials, .artist-skills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+        .artist-social-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--border-subtle); color: var(--text-main); text-decoration: none; font-size: 0.84rem; font-weight: 600; }
+        .artist-skill-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; background: rgba(229, 169, 59, 0.08); border: 1px solid rgba(229, 169, 59, 0.25); font-size: 0.8rem; }
+        .social-modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); display: none; align-items: center; justify-content: center; z-index: 9995; padding: 20px; }
+        .social-modal-overlay.show { display: flex; }
+        .social-modal-box { position: relative; max-width: 380px; width: 100%; border-radius: 24px; padding: 28px 24px; background: var(--surface); border: 1px solid rgba(229, 169, 59, 0.45); text-align: center; }
+        .social-modal-close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; background: var(--pill-bg); color: var(--text-main); border: none; cursor: pointer; }
+        .social-modal-links { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+        .social-modal-link { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: var(--pill-bg); color: var(--text-main); text-decoration: none; font-weight: 600; }
     </style>
 </head>
-<body data-theme="dark">
+<body>
+    <!-- SVG Brush-Edge Mask Definition (no black gradient) -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none;">
+        <defs>
+            <mask id="heroBrushMask" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox">
+                <rect x="0" y="0" width="1" height="0.72" fill="#ffffff" />
+                <path d="M0,0.68 Q0.08,0.77 0.17,0.73 T0.34,0.79 T0.52,0.74 T0.71,0.80 T0.88,0.75 T1,0.72 L1,1 L0,1 Z" fill="#ffffff" opacity="0.65" />
+                <path d="M0,0.76 Q0.12,0.85 0.25,0.81 T0.50,0.87 T0.76,0.82 T1,0.80 L1,1 L0,1 Z" fill="#ffffff" opacity="0.3" />
+                <linearGradient id="brushFadeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                    <stop offset="68%" stop-color="#ffffff" stop-opacity="0.95" />
+                    <stop offset="86%" stop-color="#ffffff" stop-opacity="0.4" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+                <rect x="0" y="0" width="1" height="1" fill="url(#brushFadeGrad)" />
+            </mask>
+        </defs>
+    </svg>
 
-    <!-- Preloader Element -->
-    <div id="preloader">
-        <img src="newlogo.png" alt="Logo" class="preloader-logo">
-        <div class="preloader-spinner"></div>
+    <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+    <div class="page-video-bg" aria-hidden="true">
+        <video class="page-video" autoplay muted loop playsinline preload="metadata" poster="">
+            <source src="bg.mp4" type="video/mp4">
+        </video>
+        <div class="page-video-overlay"></div>
+    </div>
+
+    <div id="preloader" role="status" aria-label="Loading Pixora Productions">
+        <div class="preloader-logo-loader">
+            <div class="preloader-glow-aura" aria-hidden="true"></div>
+            <img src="logo new.png" alt="Pixora Productions Logo" class="preloader-logo-glow" decoding="async">
+        </div>
+    </div>
+
+    <div id="noticePopup" class="notice-overlay" role="dialog" aria-modal="true" aria-label="Announcement Notice" onclick="if(event.target === this) closeNotice()">
+        <div class="notice-box">
+            <button onclick="closeNotice()" aria-label="Close Notice" class="notice-close">&times;</button>
+            <img src="pixora.png" alt="Notice Design" decoding="async" class="notice-image">
+            <div class="notice-progress-wrap" aria-hidden="true">
+                <div id="noticeProgressBar" class="notice-progress-bar"></div>
+            </div>
+        </div>
     </div>
 
     <header>
-        <div class="logo">
-            <img src="newlogo.png" alt="Logo">
-        </div>
-        <div class="header-actions">
-            <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
-            <button class="menu-btn" onclick="toggleMenu()" aria-label="Open Menu">&#9776;</button>
+        <div class="header-inner glass">
+            <a href="#home" class="brand-link" aria-label="Pixora Home">
+                <span class="header-logo-frame"><img src="logo 2.png" alt="Pixora Logo" class="header-logo" decoding="async"></span>
+            </a>
+            <nav class="desktop-nav" aria-label="Primary">
+                <a href="#about">About</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#packages">Packages</a>
+                <a href="#booking">Book Now</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="openNotice()" aria-label="View Notice">Notice</button>
+                <button class="icon-btn" onclick="toggleSnow()" id="snowBtn" aria-label="Toggle Snowfall" aria-pressed="true"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent-light);"></span> Snow</button>
+                <button class="icon-btn" onclick="toggleDrawer()" aria-label="Open Menu"><i class="fa-solid fa-bars"></i></button>
+            </div>
         </div>
     </header>
 
-    <div class="side-drawer" id="sideDrawer">
-        <div class="side-drawer-header">
-            <div class="logo">
-                <img src="logo.png" alt="Logo">
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+    <aside class="side-drawer" id="sideDrawer" aria-label="Mobile Navigation">
+        <div>
+            <div class="drawer-header">
+                <a href="#home" class="brand-link" onclick="toggleDrawer()" aria-label="Pixora Home">
+                    <span class="header-logo-frame"><img src="logo 2.png" alt="Pixora Logo" class="header-logo" loading="lazy"></span>
+                </a>
+                <button class="icon-btn" onclick="toggleDrawer()" aria-label="Close Menu">&times;</button>
             </div>
-            <button class="close-btn" onclick="toggleMenu()" aria-label="Close Menu">&times;</button>
+            <ul class="drawer-links">
+                <li><a href="#home" onclick="toggleDrawer()">Home</a></li>
+                <li><a href="#about" onclick="toggleDrawer()">About Me</a></li>
+                <li><a href="#portfolio" onclick="toggleDrawer()">Portfolio</a></li>
+                <li><a href="#packages" onclick="toggleDrawer()">Packages &amp; Services</a></li>
+                <li><a href="#booking" onclick="toggleDrawer()">Book Now</a></li>
+                <li><a href="#contact" onclick="toggleDrawer()">Contact Us</a></li>
+            </ul>
         </div>
-        <ul>
-            <li><a href="#" class="active" onclick="toggleMenu()">Home</a></li>
-            <li><a href="#about" onclick="toggleMenu()">About Me</a></li>
-            <li><a href="#portfolio" onclick="toggleMenu()">Portfolio</a></li>
-            <li><a href="#packages" onclick="toggleMenu()">Packages & Services</a></li>
-            <li><a href="#booking" onclick="toggleMenu()">Book Now</a></li>
-            <li><a href="#presets" onclick="toggleMenu()">Videography <span class="badge">Soon</span></a></li>
-            <li><a href="#contact" onclick="toggleMenu()">Contact Us</a></li>
-        </ul>
+        <p style="font-size: 0.78rem; color: var(--text-muted);">Pixora Productions</p>
+    </aside>
+
+    <div class="page-content">
+        <section id="home" class="hero">
+            <picture class="hero-cover-picture">
+                <img src="main.png" width="1920" height="1080" alt="Pixora Productions 1920x1080 Cover Photo" class="hero-bg-media" decoding="async">
+            </picture>
+            <div class="hero-glow"></div>
+            <div class="hero-content">
+                <div class="hero-ctas">
+                    <a href="#booking" class="btn-primary">Book a Session</a>
+                    <a href="#portfolio" class="btn-secondary">Explore Works</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="about-card surface-card">
+                <div class="artist-avatar-wrap" role="button" tabindex="0" aria-label="Open M.G.Senul Hansana Social Links" onclick="openArtistSocials()">
+                    <img src="new2.jpeg" alt="M.G.Senul Hansana" class="artist-avatar" decoding="async">
+                </div>
+                <div class="about-details">
+                    <div class="pill-tag"><span class="pill-dot"></span> About the Artist</div>
+                    <h2>M.G.Senul Hansana</h2>
+                    <p>Welcome to my official portfolio. Here, passion meets precision. I am dedicated to capturing compelling visual narratives and crafting creative graphic design solutions ranging from branding to digital artwork.</p>
+                    <div class="artist-socials">
+                        <a href="https://www.instagram.com/m.g.senul?fqnt=b3praDExdGs2bHV4" target="_blank" rel="noopener" class="artist-social-pill"><i class="fab fa-instagram"></i> Instagram</a>
+                        <a href="https://www.facebook.com/share/1CRFdwBJBN/" target="_blank" rel="noopener" class="artist-social-pill"><i class="fab fa-facebook-f"></i> Facebook</a>
+                        <a href="https://wa.me/94763547910" target="_blank" rel="noopener" class="artist-social-pill"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    </div>
+                    <div class="artist-skills">
+                        <span class="artist-skill-chip"><i class="fa-solid fa-camera-retro"></i> Photography &amp; Videography</span>
+                        <span class="artist-skill-chip"><i class="fa-solid fa-pen-nib"></i> Graphic Designing</span>
+                        <span class="artist-skill-chip"><i class="fa-solid fa-code"></i> Web Developing</span>
+                    </div>
+                    <a href="#contact" style="color: var(--accent); font-weight: 600; text-decoration: none;">More About Me &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="section">
+            <div class="section-head">
+                <div class="pill-tag"><span class="pill-dot"></span> Portfolio</div>
+                <h2>Recently Completed Works</h2>
+                <p>Explore my latest photography coverage and graphic design projects.</p>
+            </div>
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterGallery('all', this)">All Works</button>
+                <button class="filter-btn" onclick="filterGallery('photography', this)">Photography</button>
+                <button class="filter-btn" onclick="filterGallery('graphic-design', this)">Graphic Design</button>
+            </div>
+            <div class="portfolio-grid">
+                <article class="portfolio-card surface-card" data-category="photography">
+                    <div class="card-media"><img src="news 1.jpg" alt="Event Photography" loading="lazy"><span class="card-badge">Event Coverage</span></div>
+                    <div class="card-body"><div><h3>Event Photography</h3><p>Color Grading &amp; Parade Photography</p></div><span class="card-year">2026</span></div>
+                </article>
+                <article class="portfolio-card surface-card" data-category="photography">
+                    <div class="card-media"><img src="night.jpg" alt="Night and Fireworks Coverage" loading="lazy"><span class="card-badge">Night &amp; Landscape</span></div>
+                    <div class="card-body"><div><h3>Night &amp; Fireworks Coverage</h3><p>Long Exposure Shots</p></div><span class="card-year">2026</span></div>
+                </article>
+                <article class="portfolio-card surface-card" data-category="photography">
+                    <div class="card-media"><img src="match.jpg" alt="Sports and Matches" loading="lazy"><span class="card-badge">Sports</span></div>
+                    <div class="card-body"><div><h3>Sports &amp; Matches</h3><p>Action Photography</p></div><span class="card-year">2026</span></div>
+                </article>
+                <article class="portfolio-card surface-card" data-category="photography">
+                    <div class="card-media"><img src="tradition-portraits.jpg" alt="Cinematic Portraits" loading="lazy"><span class="card-badge">Portraits</span></div>
+                    <div class="card-body"><div><h3>Cinematic Portraits</h3><p></p></div><span class="card-year">2026</span></div>
+                </article>
+                <article class="portfolio-card surface-card" data-category="graphic-design">
+                    <div class="card-media"><img src="images.jpg" alt="Logo and Brand Identity" loading="lazy"><span class="card-badge">Branding</span></div>
+                    <div class="card-body"><div><h3>Logo &amp; Brand Identity</h3><p>Vector Illustration &amp; Branding</p></div><span class="card-year">2026</span></div>
+                </article>
+                <article class="portfolio-card surface-card" data-category="graphic-design">
+                    <div class="card-media"><img src="rahula-college-science.png" alt="Event Flyer Design" loading="lazy"><span class="card-badge">Social Media</span></div>
+                    <div class="card-body"><div><h3>Event Flyer Design</h3><p>Poster &amp; Social Media Graphic</p></div><span class="card-year">2026</span></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="packages" class="section">
+            <div class="section-head">
+                <div class="pill-tag"><span class="pill-dot"></span> Pricing &amp; Services</div>
+                <h2>Packages &amp; Services</h2>
+                <p>Photography, Videography සහ Graphic Designing කොටස් 3න් ඔබට අවශ්‍ය Package එක තෝරා Book කරන්න</p>
+            </div>
+            <div class="pkg-tabs">
+                <button type="button" class="pkg-tab-btn active" onclick="filterPackageCategory('all', this)"><i class="fa-solid fa-layer-group"></i> All (3)</button>
+                <button type="button" class="pkg-tab-btn" onclick="filterPackageCategory('photography', this)"><i class="fa-solid fa-camera"></i> Photography</button>
+                <button type="button" class="pkg-tab-btn" onclick="filterPackageCategory('videography', this)"><i class="fa-solid fa-video"></i> Videography</button>
+                <button type="button" class="pkg-tab-btn" onclick="filterPackageCategory('graphic-design', this)"><i class="fa-solid fa-pen-nib"></i> Graphic Designing</button>
+            </div>
+
+            <div class="pkg-category-block" data-pkg-category="photography">
+                <div class="pkg-category-header">
+                    <h3><i class="fa-solid fa-camera"></i> Photography</h3>
+                    <span>Event Photography, Graduation &amp; Birthday Photography</span>
+                </div>
+                <div class="packages-grid">
+                    <div class="package-card surface-card featured">
+                        <div><span class="pkg-tag">Most Popular</span><h3>3 Hours Coverage</h3><div class="pkg-price">LKR 24,000/=</div><ul class="package-features"><li><i class="fa-solid fa-check"></i> 1 Photographer</li><li><i class="fa-solid fa-check"></i> 120+ edited photos</li></ul></div>
+                        <button type="button" class="btn-primary" onclick="selectPackage('Event Photography - 3 Hours Coverage (1 Photographer - LKR 24,000/=)', 'Event Photography')">Book Event Package</button>
+                    </div>
+                    <div class="package-card surface-card">
+                        <div><span class="pkg-tag">Offer</span><h3>3 Hours Coverage</h3><div class="pkg-price">LKR 40,000/=</div><ul class="package-features"><li><i class="fa-solid fa-check"></i> 2 Photographers</li><li><i class="fa-solid fa-check"></i> 200+ edited photos</li></ul></div>
+                        <button type="button" class="btn-primary" onclick="selectPackage('Event Photography - 3 Hours Coverage (2 Photographers - LKR 40,000/=)', 'Event Photography')">Book Event Package</button>
+                    </div>
+                    <div class="package-card surface-card">
+                        <div><span class="pkg-tag">Offer</span><h3>6 Hours &bull; Full Event</h3><div class="pkg-price">LKR 40,000/=</div><ul class="package-features"><li><i class="fa-solid fa-check"></i> 1 Photographer</li><li><i class="fa-solid fa-check"></i> 250+ edited photos</li></ul></div>
+                        <button type="button" class="btn-primary" onclick="selectPackage('Event Photography - 6 Hours Full Event (1 Photographer - LKR 40,000/=)', 'Event Photography')">Book Event Package</button>
+                    </div>
+                    <div class="package-card surface-card">
+                        <div><span class="pkg-tag">Offer</span><h3>6 Hours &bull; Full Event</h3><div class="pkg-price">LKR 72,000/=</div><ul class="package-features"><li><i class="fa-solid fa-check"></i> 2 Photographers</li><li><i class="fa-solid fa-check"></i> 350+ edited photos</li></ul></div>
+                        <button type="button" class="btn-primary" onclick="selectPackage('Event Photography - 6 Hours Full Event (2 Photographers - LKR 72,000/=)', 'Event Photography')">Book Event Package</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pkg-category-block" data-pkg-category="videography">
+                <div class="pkg-category-header">
+                    <h3><i class="fa-solid fa-video"></i> Videography</h3>
+                    <span>Event Videography, Reels &amp; Multi-Cam Films</span>
+                </div>
+                <div class="packages-grid">
+                    <div class="package-card surface-card featured">
+                        <div><span class="pkg-tag">Most Popular</span><h3>3 Hours Coverage</h3><div class="pkg-price">LKR 32,000/=</div><ul class="package-features"><li><i class="fa-solid fa-check"></i> 1 Videographer</li><li><i class="fa-solid fa-check"></i> 3 min after movie</li></ul></div>
+                        <button type="button" class="btn-primary" onclick="selectPackage('Event Videography - 3 Hours Coverage (1 Videographer - LKR 32,000/=)', 'Event Videography')">Book Offer Package</button>
+                    </div>
+                    <div class="package-card surface-card">
+                        <div><span class="pkg-tag">Offer</span><h3>3 Hours Coverage</h3><div class="pkg-price">LKR 56,000/=</div><ul class="package-features"><li><i class="fa-solid fa-check"></i> 2 Videographers</li><li><i class="fa-solid fa-check"></i> 5 min after movie</li></ul></div>
+                        <button type="button" class="btn-primary" onclick="selectPackage('Event Videography - 3 Hours Coverage (2 Videographers - LKR 56,000/=)', 'Event Videography')">Book Offer Package</button>
+                    </div>
+                    <div class="package-card surface-card">
+                        <div><span class="pkg-tag">Offer</span><h3>6 Hours &bull; Full Event</h3><div class="pkg-price">LKR 52,000/=</div><ul class="package-features"><li><i class="fa-solid fa-check"></i> 1 Videographer</li><li><i class="fa-solid fa-check"></i> 5 min after movie</li></ul></div>
+                        <button type="button" class="btn-primary" onclick="selectPackage('Event Videography - 6 Hours Full Event (1 Videographer - LKR 52,000/=)', 'Event Videography')">Book Offer Package</button>
+                    </div>
+                    <div class="package-card surface-card">
+                        <div><span class="pkg-tag">Offer</span><h3>6 Hours &bull; Full Event</h3><div class="pkg-price">LKR 84,000/=</div><ul class="package-features"><li><i class="fa-solid fa-check"></i> 2 Videographers</li><li><i class="fa-solid fa-check"></i> 7 min after movie</li></ul></div>
+                        <button type="button" class="btn-primary" onclick="selectPackage('Event Videography - 6 Hours Full Event (2 Videographers - LKR 84,000/=)', 'Event Videography')">Book Offer Package</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pkg-category-block" data-pkg-category="graphic-design">
+                <div class="pkg-category-header">
+                    <h3><i class="fa-solid fa-pen-nib"></i> Graphic Designing</h3>
+                    <span>Branding, Sinhala Typography &amp; Event Posters</span>
+                </div>
+                <div class="packages-grid">
+                    <div class="package-card surface-card">
+                        <div><span class="pkg-tag">Identity</span><h3>Logo &amp; Brand Kit</h3><ul class="package-features"><li><i class="fa-solid fa-check"></i> Primary &amp; Metallic Logo Marks</li><li><i class="fa-solid fa-check"></i> Color Palette &amp; Font Guide</li></ul></div>
+                        <button type="button" class="btn-primary" onclick="selectPackage('Graphic Design - Logo & Brand Kit', 'Graphic Designing')">Book Graphic Design</button>
+                    </div>
+                    <div class="package-card surface-card featured">
+                        <div><span class="pkg-tag">Events</span><h3>Event Flyers &amp; Posters</h3><ul class="package-features"><li><i class="fa-solid fa-check"></i> Custom Event &amp; Match Posters</li><li><i class="fa-solid fa-check"></i> Sinhala Calligraphic Titles</li></ul></div>
+                        <button type="button" class="btn-primary" onclick="selectPackage('Graphic Design - Event Flyers & Posters', 'Graphic Designing')">Book Graphic Design</button>
+                    </div>
+                    <div class="package-card surface-card">
+                        <div><span class="pkg-tag">Bundle</span><h3>Social Media Pack</h3><ul class="package-features"><li><i class="fa-solid fa-check"></i> Cohesive Feed &amp; Story Templates</li><li><i class="fa-solid fa-check"></i> Editable Project Files</li></ul></div>
+                        <button type="button" class="btn-primary" onclick="selectPackage('Graphic Design - Social Media Pack', 'Graphic Designing')">Book Graphic Design</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="section">
+            <div class="booking-card surface-card">
+                <div class="section-head">
+                    <div class="pill-tag"><span class="pill-dot"></span> Reservation</div>
+                    <h2>Book Your Shoot / Design Project</h2>
+                </div>
+                <div id="selectedPkgBanner" class="selected-pkg-banner">
+                    <span>Selected: <strong id="selectedPkgText">None</strong></span>
+                    <button type="button" class="icon-btn" onclick="clearSelectedPackage()">Change</button>
+                </div>
+                <form id="directBookingForm" action="https://script.google.com/macros/s/AKfycbz7V5UuztmviXyn4nfNRO-j_6vMsqC9asEbb4paGeH3N7LEEjORuL42B_NDRoE1Tyez/exec" method="POST">
+                    <input type="hidden" name="service_category" id="serviceCategoryInput" value="">
+                    <div class="form-grid" style="margin-bottom: 18px;">
+                        <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" name="name" required></div>
+                        <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" required></div>
+                    </div>
+                    <div class="form-grid" style="margin-bottom: 18px;">
+                        <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" required></div>
+                        <div class="form-group"><label for="event_date">Target Date</label><input type="date" id="event_date" name="event_date" required></div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 18px;">
+                        <label for="packageSelect">Select Service / Package</label>
+                        <select name="package" id="packageSelect" required onchange="syncBookingBanner()">
+                            <option value="">-- Choose a Service --</option>
+                            <option value="Event Photography - 3 Hours Coverage (1 Photographer - LKR 24,000/=)">Event Photography - 3 Hours (LKR 24,000/=)</option>
+                            <option value="Event Videography - 3 Hours Coverage (1 Videographer - LKR 32,000/=)">Event Videography - 3 Hours (LKR 32,000/=)</option>
+                            <option value="Graphic Design - Logo & Brand Kit">Graphic Design - Logo &amp; Brand Kit</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 22px;">
+                        <label for="location">Project Details / Location</label>
+                        <textarea id="location" name="location" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; padding: 14px;">Submit Booking Now</button>
+                </form>
+                <div id="statusMessage" class="success-message">✓ Thank you! Your booking has been saved.</div>
+            </div>
+        </section>
     </div>
-    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
-    <div class="hero reveal">
-        <h1>M.G.Senul Hansana Photography</h1>
-        <p class="tagline">Capturing moments, creating timeless visual stories & graphic designs in Sri Lanka</p>
-
-        <div class="featured-card">
-            <img src="WhatsApp Image 2026-08-03 at 22.29.40.jpeg" alt="Featured Cover">
-            <div class="featured-info">
-                <h4>M.G.Senul Hansana</h4>
-                <p>Major lk - owner</p>
-                <a href="#portfolio" style="color: var(--accent-gold); text-decoration: underline; font-size: 0.8rem;">View Album</a>
+    <div id="artistSocialModal" class="social-modal-overlay" onclick="if(event.target === this) closeArtistSocials()">
+        <div class="social-modal-box">
+            <button onclick="closeArtistSocials()" class="social-modal-close">&times;</button>
+            <h3>M.G.Senul Hansana</h3>
+            <div class="social-modal-links">
+                <a href="https://www.instagram.com/m.g.senul?fqnt=b3praDExdGs2bHV4" target="_blank" rel="noopener" class="social-modal-link"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="https://www.facebook.com/share/1CRFdwBJBN/" target="_blank" rel="noopener" class="social-modal-link"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="https://wa.me/94763547910" target="_blank" rel="noopener" class="social-modal-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
             </div>
         </div>
     </div>
 
-    <section id="about" class="reveal">
-        <div class="content-card">
-            <div class="pill-tag"><span class="pill-dot"></span> About the Artist</div>
-            <h2>M.G.Senul Hansana</h2>
-            <p>Welcome to my official portfolio. Here, passion meets precision. I am dedicated to capturing compelling visual narratives and crafting creative graphic design solutions ranging from branding to digital artwork.</p>
-            <a href="#contact" class="btn-link">More About Me &rarr;</a>
+    <footer id="contact">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <div class="pill-tag"><span class="pill-dot"></span> Stay in Touch</div>
+                    <h2>Get in Touch</h2>
+                    <p style="color: var(--text-muted);">Available for events, portrait sessions, graphic design, and commercial projects worldwide.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#packages">Packages</a></li><li><a href="#booking">Book Now</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact Details</h3>
+                    <p style="color: var(--text-muted); margin-top: 14px;">mgshansana@gmail.com<br>+94 763547910<br>No.216 Old Galle Road, Weligama, Sri Lanka</p>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 Pixora Productions. All rights reserved.</p></div>
         </div>
-    </section>
-
-    <section id="portfolio" class="reveal">
-        <div style="text-align: center; margin-bottom: 20px;">
-            <div class="pill-tag"><span class="pill-dot"></span> Portfolio</div>
-            <h2>Recently Completed Works</h2>
-            <p style="color: var(--text-muted);">Explore my latest photography coverage and graphic design projects.</p>
-        </div>
-
-        <!-- Portfolio Filter Buttons -->
-        <div class="filter-buttons">
-            <button class="filter-btn active" onclick="filterGallery('all')">All Works</button>
-            <button class="filter-btn" onclick="filterGallery('photography')">Photography</button>
-            <button class="filter-btn" onclick="filterGallery('graphic-design')">Graphic Design</button>
-        </div>
-
-        <div class="works-grid">
-            <!-- Photography Item 1 -->
-            <div class="gallery-card reveal" data-category="photography">
-                <div class="card-image-wrapper">
-                    <img src="news 1.jpg" alt="Event Work 1">
-                    <span class="category-badge">Event Coverage</span>
-                </div>
-                <div class="gallery-details">
-                    <div>
-                        <h3>Event Photography</h3>
-                        <p class="work-meta">Color Grading & Parade Photography</p>
-                    </div>
-                    <span>2026</span>
-                </div>
-            </div>
-
-            <!-- Photography Item 2 -->
-            <div class="gallery-card reveal" data-category="photography">
-                <div class="card-image-wrapper">
-                    <img src="night.jpg" alt="Night Work 2">
-                    <span class="category-badge">Night & Landscape</span>
-                </div>
-                <div class="gallery-details">
-                    <div>
-                        <h3>Night & Fireworks Coverage</h3>
-                        <p class="work-meta">Long Exposure Shots</p>
-                    </div>
-                    <span>2026</span>
-                </div>
-            </div>
-
-            <!-- Photography Item 3 -->
-            <div class="gallery-card reveal" data-category="photography">
-                <div class="card-image-wrapper">
-                    <img src="match.jpg" alt="Sports Work 3">
-                    <span class="category-badge">Sports</span>
-                </div>
-                <div class="gallery-details">
-                    <div>
-                        <h3>Sports & Matches</h3>
-                        <p class="work-meta">Action Photography</p>
-                    </div>
-                    <span>2026</span>
-                </div>
-            </div>
-
-            <!-- Photography Item 4 -->
-            <div class="gallery-card reveal" data-category="photography">
-                <div class="card-image-wrapper">
-                    <img src="Tradition through the lens📸..Photographer- M.G.Senul Hansana Photography 0763547910Dress Desig.jpg" alt="Portrait Work 4">
-                    <span class="category-badge">Portraits</span>
-                </div>
-                <div class="gallery-details">
-                    <div>
-                        <h3>Cinematic Portraits</h3>
-                        <p class="work-meta">85mm Prime Photography</p>
-                    </div>
-                    <span>2026</span>
-                </div>
-            </div>
-
-            <!-- Graphic Design Item 1 -->
-            <div class="gallery-card reveal" data-category="graphic-design">
-                <div class="card-image-wrapper">
-                    <img src="images.jpg" alt="Graphic Design 1">
-                    <span class="category-badge">Branding</span>
-                </div>
-                <div class="gallery-details">
-                    <div>
-                        <h3>Logo & Brand Identity</h3>
-                        <p class="work-meta">Vector Illustration & Branding</p>
-                    </div>
-                    <span>2026</span>
-                </div>
-            </div>
-
-            <!-- Graphic Design Item 2 -->
-            <div class="gallery-card reveal" data-category="graphic-design">
-                <div class="card-image-wrapper">
-                    <img src="RAHULA COLLEGE SCIENCE.png" alt="Graphic Design 2">
-                    <span class="category-badge">Social Media</span>
-                </div>
-                <div class="gallery-details">
-                    <div>
-                        <h3>Event Flyer Design</h3>
-                        <p class="work-meta">Poster & Social Media Graphic</p>
-                    </div>
-                    <span>2026</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="packages" class="reveal">
-        <div style="text-align: center; margin-bottom: 30px;">
-            <div class="pill-tag"><span class="pill-dot"></span> Pricing & Services</div>
-            <h2>Packages & Services</h2>
-            <p style="color: var(--text-muted);">ඔබට අවශ්‍ය Photography හෝ Graphic Design සේවාව තෝරාගන්න</p>
-        </div>
-
-        <div class="packages-grid">
-            <div class="package-card reveal">
-                <h3>Basic Portrait</h3>
-                <div class="package-price"></div>
-                <ul class="package-features">
-                    <li>✔ 1 Hour Shoot</li>
-                    <li>✔ 10 Softcopy Retouched Photos</li>
-                    <li>✔ Unlimited Raw Images</li>
-                </ul>
-                <button class="btn-select" onclick="selectPackage('Basic Portrait')">Select Package</button>
-            </div>
-
-            <div class="package-card reveal" style="border-color: var(--accent-gold);">
-                <h3>Event Coverage</h3>
-                <div class="package-price"></div>
-                <ul class="package-features">
-                    <li>✔ Full Event Coverage</li>
-                    <li>✔ Color Graded All Photos</li>
-                    <li>✔ Highlight Video Short</li>
-                </ul>
-                <button class="btn-select" onclick="selectPackage('Event Coverage')">Select Package</button>
-            </div>
-
-            <div class="package-card reveal">
-                <h3>Graphic Design Project</h3>
-                <div class="package-price"></div>
-                <ul class="package-features">
-                    <li>✔ Custom Logo & Branding</li>
-                    <li>✔ Social Media Posters & Flyers</li>
-                    <li>✔ Source Files Provided (PSD/AI)</li>
-                </ul>
-                <button class="btn-select" onclick="selectPackage('Graphic Design Project')">Select Service</button>
-            </div>
-        </div>
-    </section>
-
-    <section id="booking" class="reveal">
-        <div class="booking-section">
-            <div style="text-align: center; margin-bottom: 20px;">
-                <div class="pill-tag"><span class="pill-dot"></span> Reservation</div>
-                <h2>Book Your Shoot / Design Project</h2>
-                <p style="color: var(--text-muted);">විස්තර පුරවා Direct Website එක හරහා Submit කරන්න</p>
-            </div>
-
-            <form id="directBookingForm" action="https://script.google.com/macros/s/AKfycbzDmk01wq-rS-fcNIf_GbG78vPh2Lmar1m4aO72X-qUvx6qBE8oKSALTKD45nwiyqj8/exec" method="POST">
-                <div class="form-group">
-                    <label for="name">Your Name (ඔබගේ නම)</label>
-                    <input type="text" id="name" name="name" required placeholder="Enter full name">
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">Phone Number (දුරකථන අංකය)</label>
-                    <input type="tel" id="phone" name="phone" required placeholder="07X XXXXXXX">
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email Address (විද්‍යුත් තැපෑල)</label>
-                    <input type="email" id="email" name="email" required placeholder="example@gmail.com">
-                </div>
-
-                <div class="form-group">
-                    <label for="packageSelect">Select Service / Package (සේවාව තෝරන්න)</label>
-                    <select name="package" id="packageSelect" required>
-                        <option value="">-- Choose a Service --</option>
-                        <option value="Basic Portrait">Basic Portrait (Photography)</option>
-                        <option value="Event Coverage">Event Coverage (Photography)</option>
-                        <option value="Cinematic / Sports">Cinematic / Sports (Photography)</option>
-                        <option value="Graphic Design Project">Graphic Design Project (Branding / Posters)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="event_date">Target Date / Deadline (දිනය)</label>
-                    <input type="date" id="event_date" name="event_date" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="location">Project Details / Location (විස්තර හෝ ස්ථානය)</label>
-                    <textarea id="location" name="location" rows="3" placeholder="Explain your design requirement or location details..."></textarea>
-                </div>
-
-                <button type="submit" class="btn-submit" id="submitBtn">Submit Booking Now</button>
-            </form>
-
-            <div id="statusMessage" class="success-message">
-                ✓ Thank you! Your booking request has been submitted successfully. We will contact you shortly!
-            </div>
-        </div>
-    </section>
-
-    <footer id="contact" class="reveal">
-        <div class="pill-tag"><span class="pill-dot"></span> Stay in Touch</div>
-        <h2>Get in Touch</h2>
-        <p style="color: var(--text-muted); margin-bottom: 20px;">Available for events, portrait sessions, graphic design, and commercial projects worldwide.</p>
-
-        <h3 style="margin-top: 30px;">Quick Links</h3>
-        <ul class="quick-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#packages">Packages & Services</a></li>
-            <li><a href="#booking">Book Now</a></li>
-            <li><a href="#presets">Videography <span class="badge">Coming Soon</span></a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-
-        <h3>Contact Details</h3>
-        <p style="color: var(--text-muted); margin-top: 10px;">
-            📧 mgshansana@gmail.com<br>
-            📞 +94 763547910<br>
-            📍 No.216 Old Galle Road, Weligama, Sri Lanka
-        </p>
-
-        <!-- Clickable Social Icons -->
-        <div class="social-icons">
-            <a href="https://www.instagram.com/m.g.senul?igsi=b3praDExdGs2bHV4" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-            <a href="https://www.facebook.com/share/1GPU6uQaQN/" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook">
-                <i class="fa-brands fa-facebook-f"></i>
-            </a>
-            <a href="https://wa.me/message/ZDJIMHVEAW7SK1" target="_blank" rel="noopener noreferrer" class="social-icon" title="WhatsApp">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
-        </div>
-
-        <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 40px; text-align: center;">
-            © 2026 M.G.Senul Hansana Photography. All rights reserved.
-        </p>
     </footer>
 
     <script>
-        /* Loading Animation Handler */
-        window.addEventListener("load", function () {
-            const preloader = document.getElementById("preloader");
-            setTimeout(function () {
-                preloader.classList.add("fade-out");
-            }, 1800); // 1 Second delay for smooth transition
-        });
-
-        function toggleTheme() {
-            const body = document.body;
-            const themeBtn = document.getElementById('themeBtn');
-            const currentTheme = body.getAttribute('data-theme');
-
-            if (currentTheme === 'dark') {
-                body.setAttribute('data-theme', 'light');
-                themeBtn.innerHTML = '☀️ Light';
-            } else {
-                body.setAttribute('data-theme', 'dark');
-                themeBtn.innerHTML = '🌙 Dark';
-            }
+        let noticeAutoCloseTimer = null;
+        function openArtistSocials() { document.getElementById('artistSocialModal')?.classList.add('show'); }
+        function closeArtistSocials() { document.getElementById('artistSocialModal')?.classList.remove('show'); }
+        function openNotice() {
+            const overlay = document.getElementById('noticePopup');
+            const bar = document.getElementById('noticeProgressBar');
+            if (!overlay) return;
+            overlay.classList.add('show');
+            clearTimeout(noticeAutoCloseTimer);
+            if (bar) { bar.classList.remove('running'); void bar.offsetWidth; bar.classList.add('running'); }
+            noticeAutoCloseTimer = setTimeout(closeNotice, 6500);
         }
-
-        function toggleMenu() {
-            document.getElementById('sideDrawer').classList.toggle('active');
-            document.getElementById('overlay').classList.toggle('active');
+        function closeNotice() {
+            clearTimeout(noticeAutoCloseTimer);
+            document.getElementById('noticePopup')?.classList.remove('show');
         }
-
-        function selectPackage(packageName) {
-            document.getElementById('packageSelect').value = packageName;
-            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        function toggleDrawer() {
+            document.getElementById('sideDrawer')?.classList.toggle('active');
+            document.getElementById('drawerOverlay')?.classList.toggle('active');
         }
-
-        /* Category Filter Logic */
-        function filterGallery(category) {
-            const cards = document.querySelectorAll('.gallery-card');
-            const buttons = document.querySelectorAll('.filter-btn');
-
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-
-            cards.forEach(card => {
-                const cardCategory = card.getAttribute('data-category');
-                if (category === 'all' || cardCategory === category) {
-                    card.classList.remove('hide');
-                } else {
-                    card.classList.add('hide');
-                }
+        function filterGallery(category, activeBtn) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            if (activeBtn) activeBtn.classList.add('active');
+            document.querySelectorAll('.portfolio-card').forEach(card => {
+                card.classList.toggle('hide', category !== 'all' && card.dataset.category !== category);
             });
         }
-
-        const form = document.getElementById("directBookingForm");
-        form.addEventListener("submit", function(event) {
-            event.preventDefault();
-            const submitBtn = document.getElementById("submitBtn");
-            submitBtn.innerText = "Submitting...";
-            submitBtn.disabled = true;
-
-            const formData = new FormData(form);
-            const params = new URLSearchParams(formData).toString();
-
-            fetch(form.action, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: params
-            })
-            .then(() => {
-                document.getElementById("statusMessage").style.display = "block";
-                form.reset();
-                submitBtn.innerText = "Submit Booking Now";
-                submitBtn.disabled = false;
-            })
-            .catch(error => {
-                alert("Submission failed. Please try again.");
-                submitBtn.innerText = "Submit Booking Now";
-                submitBtn.disabled = false;
+        function filterPackageCategory(category, activeBtn) {
+            document.querySelectorAll('.pkg-tab-btn').forEach(btn => btn.classList.remove('active'));
+            if (activeBtn) activeBtn.classList.add('active');
+            document.querySelectorAll('.pkg-category-block').forEach(block => {
+                block.classList.toggle('hidden-cat', category !== 'all' && block.dataset.pkgCategory !== category);
             });
-        });
+        }
+        function syncBookingBanner() {
+            const sel = document.getElementById('packageSelect');
+            const banner = document.getElementById('selectedPkgBanner');
+            const textEl = document.getElementById('selectedPkgText');
+            if (!sel || !banner || !textEl) return;
+            if (!sel.value) { banner.classList.remove('show'); return; }
+            textEl.textContent = sel.value;
+            banner.classList.add('show');
+        }
+        function clearSelectedPackage() {
+            const sel = document.getElementById('packageSelect');
+            if (sel) { sel.value = ''; syncBookingBanner(); }
+        }
+        function selectPackage(pkg, categoryLabel) {
+            const sel = document.getElementById('packageSelect');
+            const catInput = document.getElementById('serviceCategoryInput');
+            if (sel) sel.value = pkg;
+            if (catInput) catInput.value = categoryLabel;
+            syncBookingBanner();
+            document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+        }
 
-        // Scroll Reveal Observer Script
-        document.addEventListener("DOMContentLoaded", function () {
-            const reveals = document.querySelectorAll(".reveal");
+        let snowEnabled = true;
+        function toggleSnow() {
+            snowEnabled = !snowEnabled;
+            document.getElementById('snowCanvas')?.classList.toggle('snow-off', !snowEnabled);
+            document.getElementById('snowBtn')?.setAttribute('aria-pressed', String(snowEnabled));
+        }
 
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("active");
-                    }
-                });
-            }, {
-                threshold: 0.15
-            });
-
-            reveals.forEach((el) => observer.observe(el));
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const p = document.getElementById('preloader');
+                if (p) { p.classList.add('fade-out'); p.style.display = 'none'; }
+                openNotice();
+            }, 2800);
         });
     </script>
 </body>
